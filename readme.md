@@ -38,6 +38,16 @@ The example uses AICredits for both chat and embeddings when
 Use a key created in the [AICredits dashboard](https://aicredits.in/dashboard/keys),
 not an OpenAI key. Do not commit the key to source control.
 
+To run the MetaGPT tool-calling example with the same configuration, from the
+project directory:
+
+```powershell
+.\venv-chroma\Scripts\python.exe .\example2\example1.py
+```
+
+It reads `example1\metagpt.pdf` and shares the ChromaDB directory described
+above. When `AI_CREDIT_KEY` is set, `AI_CREDIT_URL` must also be set.
+
 ## Using Ollama
 
 Install [Ollama](https://ollama.com/download) and ensure its local server is
