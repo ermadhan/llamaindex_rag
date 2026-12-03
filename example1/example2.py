@@ -1,4 +1,5 @@
 from pathlib import Path
+import sys
 from typing import Any, Literal
 
 from llama_index.core import Settings, SimpleDirectoryReader, SummaryIndex
@@ -14,6 +15,8 @@ from llama_index.llms.ollama import Ollama
 from pydantic import BaseModel
 from chroma_store import build_vector_index
 
+project_root = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(project_root))
 
 class RouteChoice(BaseModel):
     index: Literal[1, 2]

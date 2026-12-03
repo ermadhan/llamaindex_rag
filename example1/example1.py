@@ -1,8 +1,13 @@
+import sys
+
+from pathlib import Path
 import nest_asyncio
 import os
 from chroma_store import build_vector_index
 
 nest_asyncio.apply()
+project_root = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(project_root))
 
 #https://openreview.net/pdf?id=VtmBAGCN7o%22
 
