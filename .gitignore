@@ -1,2 +1,4 @@
 venv/
+venv-chroma/
 __pycache__/
+example1/chroma_db/

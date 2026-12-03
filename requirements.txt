@@ -4,3 +4,6 @@ llama-index
 llama-index-llms-openai
 llama-index-llms-openai-like
 llama-index-embeddings-openai
+llama-index-llms-ollama
+llama-index-embeddings-ollama
+llama-index-vector-stores-chroma

@@ -1,5 +1,6 @@
 import nest_asyncio
 import os
+from chroma_store import build_vector_index
 
 nest_asyncio.apply()
 
@@ -12,7 +13,10 @@ documents = SimpleDirectoryReader(input_files=["MadhanmohanS.pdf"]).load_data()
 
 from llama_index.core.node_parser import SentenceSplitter
 
-splitter = SentenceSplitter(chunk_size=1024)
+splitter = SentenceSplitter(
+    chunk_size=1024,
+    id_func=lambda i, document: f"{document.hash}-{i}",
+)
 nodes = splitter.get_nodes_from_documents(documents)
 
 from llama_index.core import Settings
@@ -40,10 +44,10 @@ else:
     Settings.llm = OpenAI(model="gpt-4o-mini")
     Settings.embed_model = OpenAIEmbedding(model="text-embedding-ada-002")
 
-from llama_index.core import SummaryIndex, VectorStoreIndex
+from llama_index.core import SummaryIndex
 
 summary_index = SummaryIndex(nodes)
-vector_index = VectorStoreIndex(nodes)
+vector_index = build_vector_index(nodes, Settings.embed_model)
 
 summary_query_engine = summary_index.as_query_engine(
     response_mode="tree_summarize",
