@@ -25,14 +25,14 @@ if aicredits_api_key:
 
     api_base = os.environ.get("AI_CREDIT_URL")
     Settings.llm = OpenAILike(
-        model="openai/gpt-4o-mini",
+        model="gpt-4o-mini",
         api_base=api_base,
         api_key=aicredits_api_key,
         context_window=128000,
         is_chat_model=True,
     )
     Settings.embed_model = OpenAIEmbedding(
-        model_name="openai/text-embedding-3-small",
+        model_name="text-embedding-3-small",
         api_base=api_base,
         api_key=aicredits_api_key,
     )
