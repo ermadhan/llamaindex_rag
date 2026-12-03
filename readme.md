@@ -44,7 +44,7 @@ Install [Ollama](https://ollama.com/download) and ensure its local server is
 running. From the project directory, pull the chat and embedding models:
 
 ```powershell
-ollama pull llama3.1
+ollama pull qwen2.5:3b
 ollama pull nomic-embed-text
 .\venv-chroma\Scripts\python.exe .\example1\example2.py
 ```
@@ -52,6 +52,6 @@ ollama pull nomic-embed-text
 The example reads `example1\MadhanmohanS.pdf` and sends queries and embeddings
 to the local Ollama server at `http://localhost:11434`. Its chat context window
 is limited to 4096 tokens to reduce memory use. If the model still runs out of
-memory, use a smaller Ollama chat model that supports tool calling. The router
-uses tool calling to select between summary and detail queries. Summarization
+memory, use a smaller Ollama chat model that supports structured output. The router
+uses schema-constrained output to select between summary and detail queries. Summarization
 runs synchronously, with a 10-minute timeout per model request for slower CPUs.
